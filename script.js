@@ -1,4 +1,19 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Keep the resume sections in the requested reading order.
+  const main = document.getElementById("main");
+  const home = document.getElementById("home");
+  const about = document.getElementById("about");
+  const projects = document.getElementById("projects");
+  const skills = document.getElementById("skills");
+  const experience = document.getElementById("experience");
+  const education = document.getElementById("education");
+  const contact = document.getElementById("contact");
+  if (main && home && about && projects && skills && experience && education && contact) {
+    [home, about, projects, skills, experience, education, contact].forEach((section) => {
+      main.appendChild(section);
+    });
+  }
+
   // --- 1. Mobile Navigation Toggle ---
   const navToggle = document.getElementById("nav-toggle");
   const siteNav = document.getElementById("site-nav");
